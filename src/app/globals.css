@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 215 59% 25%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 215 59% 25%;
+    --radius: 0.375rem;
+    --chart-1: 215 59% 25%;
+    --chart-2: 30 96% 51%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 217 91% 60%;
+    --chart-5: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-white text-foreground font-sans;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tufte design principles: no decoration, maximum data-ink */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  /* Remove default focus outline, use custom ring */
+  *:focus-visible {
+    outline: 2px solid #1B3A6B;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* JetBrains Mono for data/numbers */
+  .font-data {
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tufte-style section labels */
+  .label-tufte {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6B7280;
+  }
+
+  /* Pipeline stage colors */
+  .stage-radar { @apply bg-blue-50 border-blue-200; }
+  .stage-qualify { @apply bg-indigo-50 border-indigo-200; }
+  .stage-contact { @apply bg-purple-50 border-purple-200; }
+  .stage-proposal { @apply bg-amber-50 border-amber-200; }
+  .stage-submitted { @apply bg-orange-50 border-orange-200; }
+  .stage-shortlist { @apply bg-red-50 border-red-200; }
+  .stage-won { @apply bg-green-50 border-green-200; }
+
+  /* Tier badge colors */
+  .tier-t1 { @apply bg-red-100 text-red-700 border border-red-200; }
+  .tier-t2 { @apply bg-amber-100 text-amber-700 border border-amber-200; }
+  .tier-t3 { @apply bg-blue-100 text-blue-700 border border-blue-200; }
+
+  /* Deadline urgency */
+  .deadline-critical { @apply text-red-600 font-semibold; }
+  .deadline-warning { @apply text-amber-600 font-medium; }
+  .deadline-ok { @apply text-gray-600; }
+
+  /* Data table rows */
+  .table-row-hover {
+    @apply hover:bg-blue-50 transition-colors duration-100 cursor-pointer;
+  }
+
+  /* Compact metric display */
+  .metric-value {
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-feature-settings: "tnum" 1;
+  }
+}
